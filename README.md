@@ -12,7 +12,7 @@ Built with clean, premium custom CSS (dark-theme console style) and vanilla Java
 
 If you find this project useful, please consider giving it a star on GitHub! It helps other developers discover the project and keeps development active. 
 
-[![GitHub Stars](https://img.shields.io/github/stars/YOUR_GITHUB_USERNAME/MarkITDOWN_UI?style=social)](https://github.com/YOUR_GITHUB_USERNAME/MarkITDOWN_UI) *(Note: Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username)*
+[![GitHub Stars](https://img.shields.io/github/stars/athuKawale/markitdown_ui?style=social)](https://github.com/athuKawale/markitdown_ui)
 
 ---
 
