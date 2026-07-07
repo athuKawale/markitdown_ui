@@ -1,0 +1,16 @@
+[project]
+name = "markitdown-ui"
+version = "0.1.6"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+    "markitdown[all]",
+    "openai",
+    "youtube-transcript-api>=0.6.3",
+    "yt-dlp"
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkItDown // Lab Interface</title>
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-layout">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <span class="logo-symbol">//</span>
+                <h1>MarkItDown</h1>
+                <span class="badge badge-primary">service active</span>
+            </div>
+            <div class="header-actions">
+                <button id="btn-show-keys" class="btn btn-secondary">
+                    <span class="icon">🔒</span> Manage Credentials
+                </button>
+                <button id="btn-show-settings" class="btn btn-secondary">
+                    <span class="icon">⚙️</span> Connection
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            
+            <!-- Column 1: Input -->
+            <section class="panel panel-input">
+                <div class="panel-header">
+                    <h2>01 / Input Stream</h2>
+                    <span class="panel-subtitle">Select or drop a file or url</span>
+                </div>
+                
+                <!-- File Input Section -->
+                <div id="file-drop-section">
+                    <!-- Drop Zone -->
+                    <div class="drop-zone" id="file-drop-zone">
+                        <input type="file" id="file-input" class="file-input-hidden" multiple>
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">⤓</div>
+                            <div class="drop-zone-text">Drag & Drop files here</div>
+                            <div class="drop-zone-sub">or <span class="browse-link">browse filesystem</span></div>
+                        </div>
+                        <!-- Radial pulse effect element -->
+                        <div class="pulse-ring" id="drop-pulse"></div>
+                    </div>
+
+                    <!-- File Queue Container -->
+                    <div class="file-queue-container" id="file-queue-container" style="display: none;">
+                        <div class="file-queue-header">
+                            <span class="field-label">File Queue (<span id="queue-count">0</span>)</span>
+                            <button id="btn-clear-queue" class="btn-clear-link">Clear All</button>
+                        </div>
+                        <div class="file-queue" id="file-queue">
+                            <!-- Loaded dynamically as .file-card elements -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- URL Input Section -->
+                <div id="url-input-section" style="display: none;">
+                    <div class="url-input-container">
+                        <label for="url-input" class="field-label">Or Convert from URL</label>
+                        <input type="url" id="url-input" placeholder="https://youtube.com/watch?v=... or webpage URL" class="text-input">
+                    </div>
+                </div>
+
+                <!-- Format List / Legend -->
+                <div class="format-legend">
+                    <label class="field-label">Supported Formats</label>
+                    <div class="format-badges" id="format-badges-container">
+                        <!-- Loaded dynamically -->
+                        <span class="format-badge">.pdf</span>
+                        <span class="format-badge">.docx</span>
+                        <span class="format-badge">.pptx</span>
+                        <span class="format-badge">.xlsx</span>
+                        <span class="format-badge">.csv</span>
+                        <span class="format-badge">.png</span>
+                        <span class="format-badge">.mp3</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Column 2: Parameters -->
+            <section class="panel panel-config">
+                <div class="panel-header">
+                    <h2>02 / Parameters</h2>
+                    <span class="panel-subtitle">Configure transformation profile</span>
+                </div>
+
+                <!-- Profile Preset -->
+                <div class="form-group">
+                    <label for="preset-select" class="field-label">Predefined Profile</label>
+                    <div class="select-wrapper">
+                        <select id="preset-select" class="select-input">
+                            <!-- Loaded dynamically -->
+                        </select>
+                    </div>
+                    <p class="preset-description" id="preset-desc"></p>
+                    <div class="preset-info-strip" id="preset-info-strip" style="display: none;">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Advanced Overrides -->
+                <div class="advanced-section">
+                    <div class="advanced-header">
+                        <span class="advanced-title">Profile Parameters</span>
+                        <span class="advanced-status" id="keys-lock-status">🔒 Credentials Locked</span>
+                    </div>
+                    
+                    <div class="form-group" id="group-prompt">
+                        <label for="llm-prompt" class="field-label">LLM Guidance Prompt (Optional)</label>
+                        <textarea id="llm-prompt" class="textarea-input" placeholder="e.g. Please extract the tabular data as clear markdown tables..."></textarea>
+                    </div>
+
+                    <!-- Credential Indicators for Presets -->
+                    <div class="credential-indicator-box" id="credential-warning" style="display: none;">
+                        <span class="icon">⚠️</span> This profile requires API credentials. Configure them using the "Manage Credentials" button above.
+                    </div>
+                </div>
+
+                <!-- Run Action -->
+                <div class="run-container">
+                    <button id="btn-convert" class="btn btn-run btn-large" disabled>
+                        <span class="btn-run-text">Run Conversion</span>
+                        <span class="btn-run-sub">Select an input stream first</span>
+                        <span class="scan-line"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Column 3: Output -->
+            <section class="panel panel-output">
+                <div class="panel-header">
+                    <h2>03 / Output Preview</h2>
+                    <div class="output-tabs">
+                        <button class="tab-btn active" data-tab="preview">Preview</button>
+                        <button class="tab-btn" data-tab="source">Raw Markdown</button>
+                    </div>
+                </div>
+
+                <!-- Markdown Content Frame -->
+                <div class="output-content-wrapper">
+                    <!-- Preview Pane -->
+                    <div class="output-pane active" id="pane-preview">
+                        <div class="placeholder-msg">
+                            <span class="placeholder-icon">🖨️</span>
+                            <p>Awaiting conversion results</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Source Pane -->
+                    <div class="output-pane" id="pane-source">
+                        <pre><code id="source-code">Markdown output will appear here...</code></pre>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="output-footer">
+                    <div class="output-stats" id="output-stats-bar">
+                        <span>Ready</span>
+                    </div>
+                    <div class="output-actions">
+                        <button id="btn-copy" class="btn btn-secondary btn-small" disabled>Copy</button>
+                        <button id="btn-download" class="btn btn-primary btn-small" disabled>Download</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal: Credentials Manager -->
+    <div class="modal-backdrop" id="modal-credentials">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Manage API Credentials</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">API credentials are encrypted client-side using AES-GCM and PBKDF2. They are stored locally and only decrypted in-memory during conversion.</p>
+                
+                <div class="form-group">
+                    <label for="passphrase-input" class="field-label">Master Passphrase</label>
+                    <input type="password" id="passphrase-input" placeholder="Set or enter passphrase to edit/save keys" class="text-input">
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-group">
+                    <label for="key-openai" class="field-label">OpenAI API Key</label>
+                    <input type="password" id="key-openai" class="text-input" placeholder="sk-...">
+                </div>
+
+                <div class="form-group">
+                    <label for="key-azure-endpoint" class="field-label">Azure Doc Intelligence Endpoint</label>
+                    <input type="text" id="key-azure-endpoint" class="text-input" placeholder="https://your-resource.cognitiveservices.azure.com/">
+                </div>
+
+                <div class="form-group">
+                    <label for="key-azure-key" class="field-label">Azure Doc Intelligence Key</label>
+                    <input type="password" id="key-azure-key" class="text-input" placeholder="Azure API Key">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-clear-keys" class="btn btn-danger">Clear Stored Keys</button>
+                <div class="footer-right">
+                    <button class="btn btn-secondary modal-cancel-btn">Cancel</button>
+                    <button id="btn-save-keys" class="btn btn-primary">Encrypt & Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Connection Settings -->
+    <div class="modal-backdrop" id="modal-settings">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Connection & Endpoint Configuration</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="backend-endpoint" class="field-label">Service API Endpoint</label>
+                    <input type="text" id="backend-endpoint" class="text-input" placeholder="http://127.0.0.1:7432">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-cancel-btn">Close</button>
+                <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Unlock Prompter -->
+    <div class="modal-backdrop" id="modal-unlock">
+        <div class="modal modal-narrow">
+            <div class="modal-header">
+                <h3>🔒 Unlock Credentials</h3>
+            </div>
+            <div class="modal-body">
+                <p>Enter your master passphrase to unlock stored OpenAI & Azure API credentials for this session.</p>
+                <div class="form-group">
+                    <input type="password" id="unlock-passphrase" class="text-input" placeholder="Passphrase" autofocus>
+                    <p class="error-msg" id="unlock-error" style="display: none;"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-bypass-unlock" class="btn btn-secondary">Use Without Keys</button>
+                <button id="btn-unlock-confirm" class="btn btn-primary">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- marked.js Markdown Parser -->
+    <script src="js/marked.min.js"></script>
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>

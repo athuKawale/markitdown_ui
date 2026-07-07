@@ -1,0 +1,65 @@
+# ─── Python ─────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ─── Virtual Environment ────────────
+.venv/
+venv/
+env/
+
+# ─── uv ─────────────────────────────
+# Commit uv.lock — do NOT ignore it
+# uv.lock
+
+# ─── Package Build Artifacts ────────
+*.egg-info/
+dist/
+build/
+*.egg
+MANIFEST
+
+# ─── Secrets & Config ───────────────
+.env
+*.pem
+*.key
+*.crt
+*.p12
+
+# ─── Nginx SSL Certs ────────────────
+nginx/certs/
+
+# ─── Application Temp Files ─────────
+backend/temp/
+
+# ─── Logs & PIDs ────────────────────
+*.log
+*.pid
+*.pid.lock
+service_stdout.log
+service_stderr.log
+
+# ─── IDE & OS ───────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ─── VS Code ────────────────────────
+.vscode/
+
+# ─── JetBrains IDEs ─────────────────
+.idea/
+
+# ─── Node / Frontend tooling ────────
+node_modules/
+npm-debug.log*
+
+# ─── Coverage & Testing ─────────────
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
